@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan's Mobile Detailing | We Come To You</title>
+<meta name="description" content="Ryan's Mobile Detailing brings a full interior & exterior car detail straight to your driveway. Book online, serving the Gulf Coast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAFBF8;
+    --white:#FFFFFF;
+    --sky:#E4F3F1;
+    --teal-deep:#0F565D;
+    --teal-mid:#1C8890;
+    --gold:#F5B335;
+    --gold-dark:#DE9A1B;
+    --ink:#1D2626;
+    --ink-soft:#54615F;
+    --radius-lg:28px;
+    --radius-md:18px;
+    --shadow-soft:0 12px 30px rgba(15,86,93,0.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    line-height:1.05;
+    margin:0;
+  }
+  p{line-height:1.6;color:var(--ink-soft);margin:0;}
+  a{text-decoration:none;color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+  section{padding:88px 0;}
+  @media(max-width:640px){section{padding:56px 0;}}
+
+  /* Focus visibility */
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:3px solid var(--gold-dark);
+    outline-offset:2px;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,251,248,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(15,86,93,0.08);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1160px;margin:0 auto;
+  }
+  .brand{font-size:22px;color:var(--teal-deep);display:flex;align-items:center;gap:8px;}
+  .brand span{color:var(--gold-dark);}
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{font-weight:600;font-size:15px;color:var(--ink);}
+  .nav-links a:hover{color:var(--teal-mid);}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 26px;border-radius:100px;font-weight:700;font-size:15px;
+    font-family:'Inter',sans-serif;border:none;cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-gold{background:var(--gold);color:var(--teal-deep);box-shadow:0 8px 20px rgba(245,179,53,0.35);}
+  .btn-gold:hover{background:var(--gold-dark);}
+  .btn-outline{background:transparent;color:var(--teal-deep);border:2px solid var(--teal-deep);padding:11px 24px;}
+  .btn-outline:hover{background:var(--teal-deep);color:#fff;}
+  .nav-cta{display:none;}
+  @media(min-width:860px){.nav-cta{display:inline-flex;}}
+  .nav-links{display:none;}
+  @media(min-width:860px){.nav-links{display:flex;}}
+  .burger{display:flex;background:none;border:none;font-size:26px;color:var(--teal-deep);cursor:pointer;}
+  @media(min-width:860px){.burger{display:none;}}
+  .mobile-menu{
+    display:none;flex-direction:column;gap:2px;padding:8px 24px 20px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:12px 4px;font-weight:600;border-bottom:1px solid rgba(15,86,93,0.08);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:64px 0 40px;}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center;}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.05fr 0.95fr;gap:32px;}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--sky);color:var(--teal-deep);
+    padding:8px 16px;border-radius:100px;font-weight:700;font-size:13px;
+    letter-spacing:0.02em;margin-bottom:20px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);}
+  .hero h1{font-size:44px;color:var(--teal-deep);letter-spacing:-0.01em;}
+  .hero h1 em{font-style:normal;color:var(--gold-dark);}
+  @media(min-width:640px){.hero h1{font-size:56px;}}
+  .hero p.lead{margin-top:20px;font-size:18px;max-width:480px;}
+  .hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap;}
+  .hero-stats div{min-width:90px;}
+  .hero-stats strong{display:block;font-family:'Baloo 2';font-size:26px;color:var(--teal-deep);}
+  .hero-stats span{font-size:13px;color:var(--ink-soft);}
+
+  /* Hero illustration */
+  .hero-art{position:relative;}
+  .art-card{
+    background:var(--white);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-soft);padding:28px;position:relative;overflow:hidden;
+  }
+  .shine-sweep{
+    position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+    animation:sweep 3.2s ease-in-out infinite;
+  }
+  @keyframes sweep{
+    0%{left:-60%;}
+    45%{left:120%;}
+    100%{left:120%;}
+  }
+  .droplet{position:absolute;opacity:0.85;animation:float 4.5s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{background:var(--white);}
+  .section-head{max-width:620px;margin:0 auto 48px;text-align:center;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:34px;color:var(--teal-deep);}
+  @media(min-width:640px){.section-head h2{font-size:40px;}}
+  .section-head p{margin-top:14px;font-size:16px;}
+  .steps{display:grid;grid-template-columns:1fr;gap:24px;}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr);}}
+  .step{
+    background:var(--cream);border-radius:var(--radius-md);padding:32px 26px;
+    position:relative;border:1px solid rgba(15,86,93,0.06);
+  }
+  .step .num{
+    font-family:'Baloo 2';font-size:15px;font-weight:700;color:var(--gold-dark);
+    background:#FFF3DC;width:36px;height:36px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .step h3{font-size:19px;color:var(--teal-deep);margin-bottom:8px;}
+  .step p{font-size:15px;}
+
+  /* ---------- BEFORE/AFTER SIGNATURE ---------- */
+  .reveal-section{background:var(--sky);}
+  .reveal-wrap{
+    max-width:720px;margin:0 auto;background:var(--white);
+    border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);
+    padding:32px;text-align:center;
+  }
+  .reveal-wrap h3{font-size:22px;color:var(--teal-deep);margin-bottom:6px;}
+  .reveal-wrap > p{margin-bottom:24px;}
+  .reveal-stage{
+    position:relative;border-radius:20px;overflow:hidden;
+    aspect-ratio:16/9;background:#dfe7e6;user-select:none;
+  }
+  .reveal-stage svg{position:absolute;top:0;left:0;width:100%;height:100%;}
+  .after-layer{clip-path:inset(0 0 0 50%);}
+  .reveal-slider{
+    position:absolute;top:0;bottom:0;width:100%;
+    -webkit-appearance:none;appearance:none;background:transparent;margin:0;
+    cursor:ew-resize;
+  }
+  .reveal-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;width:44px;height:44px;border-radius:50%;
+    background:var(--gold);border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    margin-top:0;cursor:ew-resize;
+  }
+  .reveal-slider::-moz-range-thumb{
+    width:36px;height:36px;border-radius:50%;background:var(--gold);
+    border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.25);cursor:ew-resize;
+  }
+  .reveal-slider{top:50%;transform:translateY(-50%);height:44px;}
+  .tag-before,.tag-after{
+    position:absolute;top:14px;font-family:'Baloo 2';font-weight:700;font-size:13px;
+    padding:6px 14px;border-radius:100px;color:#fff;
+  }
+  .tag-before{left:14px;background:var(--ink-soft);}
+  .tag-after{right:14px;background:var(--teal-mid);}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--white);}
+  .price-grid{display:grid;grid-template-columns:1fr;gap:24px;}
+  @media(min-width:780px){.price-grid{grid-template-columns:repeat(3,1fr);}}
+  .price-card{
+    border-radius:var(--radius-md);padding:32px 28px;border:2px solid rgba(15,86,93,0.10);
+    display:flex;flex-direction:column;background:var(--cream);
+  }
+  .price-card.popular{
+    background:var(--teal-deep);border-color:var(--teal-deep);color:#fff;
+    transform:translateY(-8px);box-shadow:0 20px 40px rgba(15,86,93,0.25);
+  }
+  .price-card.popular h3, .price-card.popular .price{color:#fff;}
+  .price-card.popular p, .price-card.popular li{color:#DCEDEC;}
+  .badge{
+    align-self:flex-start;background:var(--gold);color:var(--teal-deep);
+    font-size:12px;font-weight:700;padding:5px 12px;border-radius:100px;margin-bottom:14px;
+  }
+  .price-card h3{font-size:21px;color:var(--teal-deep);margin-bottom:6px;}
+  .price-card .price{font-family:'Baloo 2';font-size:32px;color:var(--teal-deep);margin:10px 0 4px;}
+  .price-card .price span{font-size:14px;font-family:'Inter';color:var(--ink-soft);font-weight:500;}
+  .price-card ul{list-style:none;padding:0;margin:20px 0 28px;display:flex;flex-direction:column;gap:10px;}
+  .price-card li{font-size:14.5px;padding-left:24px;position:relative;}
+  .price-card li::before{
+    content:"✓";position:absolute;left:0;color:var(--gold-dark);font-weight:700;
+  }
+  .price-card.popular li::before{color:var(--gold);}
+  .price-card .btn{margin-top:auto;width:100%;}
+
+  /* ---------- WHY MOBILE ---------- */
+  .why{background:var(--cream);}
+  .why-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+  @media(min-width:700px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+  .why-item{
+    background:var(--white);border-radius:var(--radius-md);padding:26px;
+    display:flex;gap:16px;align-items:flex-start;box-shadow:0 6px 18px rgba(15,86,93,0.06);
+  }
+  .why-item .ic{
+    flex-shrink:0;width:46px;height:46px;border-radius:14px;background:var(--sky);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .why-item h3{font-size:17px;color:var(--teal-deep);margin-bottom:4px;}
+  .why-item p{font-size:14.5px;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:var(--teal-deep);color:#fff;}
+  .testimonials .section-head h2{color:#fff;}
+  .testimonials .section-head p{color:#CFE7E5;}
+  .t-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+  @media(min-width:780px){.t-grid{grid-template-columns:repeat(3,1fr);}}
+  .t-card{
+    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);
+    border-radius:var(--radius-md);padding:26px;
+  }
+  .t-card .stars{color:var(--gold);letter-spacing:2px;margin-bottom:14px;font-size:15px;}
+  .t-card p.quote{color:#EAF4F3;font-size:15px;margin-bottom:18px;}
+  .t-card .who{font-weight:700;font-family:'Baloo 2';font-size:14px;color:#fff;}
+  .t-card .car{font-size:13px;color:#B9DAD8;}
+
+  /* ---------- SERVICE AREA ---------- */
+  .area{background:var(--white);}
+  .area-inner{
+    display:grid;grid-template-columns:1fr;gap:32px;align-items:center;
+    background:var(--sky);border-radius:var(--radius-lg);padding:40px;
+  }
+  @media(min-width:800px){.area-inner{grid-template-columns:1fr auto;}}
+  .area-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+  .area-pills span{
+    background:#fff;padding:8px 16px;border-radius:100px;font-size:14px;font-weight:600;
+    color:var(--teal-deep);box-shadow:0 3px 10px rgba(15,86,93,0.08);
+  }
+
+  /* ---------- BOOKING / CONTACT ---------- */
+  .book{background:var(--cream);}
+  .book-grid{display:grid;grid-template-columns:1fr;gap:40px;}
+  @media(min-width:900px){.book-grid{grid-template-columns:1fr 1fr;}}
+  .book-info h2{font-size:32px;color:var(--teal-deep);margin-bottom:14px;}
+  @media(min-width:640px){.book-info h2{font-size:38px;}}
+  .contact-line{display:flex;align-items:center;gap:14px;margin-top:22px;}
+  .contact-line .ic{
+    width:44px;height:44px;border-radius:12px;background:var(--sky);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .contact-line strong{display:block;font-size:15px;color:var(--ink);}
+  .contact-line span{font-size:13.5px;color:var(--ink-soft);}
+
+  form{
+    background:var(--white);border-radius:var(--radius-lg);padding:32px;
+    box-shadow:var(--shadow-soft);display:flex;flex-direction:column;gap:16px;
+  }
+  .field label{display:block;font-size:13.5px;font-weight:700;color:var(--teal-deep);margin-bottom:6px;}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(15,86,93,0.16);
+    font-family:'Inter';font-size:15px;background:var(--cream);color:var(--ink);
+  }
+  .field textarea{resize:vertical;min-height:90px;}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:480px){.row-2{grid-template-columns:1fr;}}
+  form .btn{margin-top:6px;}
+  .form-note{font-size:12.5px;color:var(--ink-soft);text-align:center;}
+  .confirm{
+    display:none;background:#EAF7EE;border:1.5px solid #B7E3C3;color:#1F6B39;
+    padding:14px 16px;border-radius:12px;font-size:14px;font-weight:600;
+  }
+  .confirm.show{display:block;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--teal-deep);color:#CFE7E5;padding:48px 0 28px;}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;}
+  .foot-brand .brand{color:#fff;}
+  .foot-brand .brand span{color:var(--gold);}
+  .foot-brand p{color:#B9DAD8;margin-top:10px;max-width:280px;font-size:14px;}
+  .foot-col h4{font-family:'Baloo 2';color:#fff;font-size:15px;margin-bottom:14px;}
+  .foot-col a{display:block;color:#CFE7E5;font-size:14px;margin-bottom:10px;}
+  .foot-col a:hover{color:var(--gold);}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,0.12);margin-top:36px;padding-top:20px;
+    font-size:13px;color:#9EC9C6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="brand">🚐 Ryan's <span>Mobile Detailing</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Service area</a>
+      <a href="#book">Contact</a>
+    </div>
+    <a href="#book" class="btn btn-gold nav-cta">Book Now</a>
+    <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#how">How it works</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#area">Service area</a>
+    <a href="#book">Contact</a>
+    <a href="#book" class="btn btn-gold" style="margin-top:10px;">Book Now</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Full interior &amp; exterior detailing</div>
+        <h1>Your car, <em>showroom clean</em>&nbsp;&mdash; without leaving your driveway.</h1>
+        <p class="lead">Ryan brings the whole detail bay to you: shampooed carpets, conditioned leather, streak-free glass, and a hand-waxed shine, wherever you park.</p>
+        <div class="hero-actions">
+          <a href="#book" class="btn btn-gold">Book your detail</a>
+          <a href="tel:+12515550142" class="btn btn-outline">Call (251) 555-0142</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>500+</strong><span>Cars detailed</span></div>
+          <div><strong>4.9★</strong><span>Average rating</span></div>
+          <div><strong>2–3 hr</strong><span>Full detail time</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="art-card">
+          <div class="shine-sweep" aria-hidden="true"></div>
+          <svg viewBox="0 0 400 260" role="img" aria-label="Illustration of a shiny detailed car">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2AA1AA"/>
+                <stop offset="1" stop-color="#0F565D"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="200" cy="215" rx="150" ry="14" fill="#DCE9E5"/>
+            <path d="M40 175 C40 140 70 120 100 118 L130 90 C140 80 160 74 180 74 L250 74 C270 74 285 82 296 96 L320 118 C345 120 360 140 360 175 L360 190 L40 190 Z" fill="url(#bodyGrad)"/>
+            <path d="M140 118 L160 92 C166 86 176 82 186 82 L244 82 C256 82 264 86 272 96 L288 118 Z" fill="#E4F3F1" opacity="0.85"/>
+            <circle cx="110" cy="192" r="24" fill="#1D2626"/>
+            <circle cx="110" cy="192" r="10" fill="#CFE7E5"/>
+            <circle cx="290" cy="192" r="24" fill="#1D2626"/>
+            <circle cx="290" cy="192" r="10" fill="#CFE7E5"/>
+            <rect x="55" y="150" width="34" height="10" rx="5" fill="#F5B335"/>
+            <rect x="311" y="150" width="34" height="10" rx="5" fill="#F5B335"/>
+            <g class="droplet" style="animation-delay:0s">
+              <circle cx="330" cy="60" r="7" fill="#8FD6DC"/>
+            </g>
+            <g class="droplet" style="animation-delay:1.2s">
+              <circle cx="70" cy="50" r="5" fill="#8FD6DC"/>
+            </g>
+            <g class="droplet" style="animation-delay:2s">
+              <circle cx="200" cy="35" r="4" fill="#F5B335"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="dot"></span>Simple by design</div>
+        <h2>Book it, forget it, love it</h2>
+        <p>Three steps between a dusty car and a spotless one.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Pick your package</h3>
+          <p>Choose a detail level and a time that works, online or over the phone.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Ryan comes to you</h3>
+          <p>The fully-stocked detailing van rolls up to your home or office &mdash; no driving, no drop-off.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Drive away shining</h3>
+          <p>Every panel, cupholder, and floor mat gets the full treatment before Ryan packs up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE BEFORE/AFTER -->
+  <section class="reveal-section">
+    <div class="wrap">
+      <div class="reveal-wrap">
+        <h3>Drag to see the difference</h3>
+        <p>This is what a Full Detail actually does.</p>
+        <div class="reveal-stage">
+          <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="225" fill="#C9CFC7"/>
+            <ellipse cx="200" cy="185" rx="160" ry="14" fill="#B7BDB4"/>
+            <path d="M40 150 C40 118 68 100 96 98 L124 74 C132 66 150 60 168 60 L232 60 C250 60 264 66 274 78 L298 98 C325 100 340 118 340 150 L340 164 L40 164 Z" fill="#8B9490"/>
+            <path d="M128 98 L146 76 C152 70 160 68 170 68 L228 68 C238 68 246 70 254 78 L268 98 Z" fill="#A9AFA6"/>
+            <circle cx="100" cy="166" r="22" fill="#3A3F3C"/>
+            <circle cx="300" cy="166" r="22" fill="#3A3F3C"/>
+            <g opacity="0.35" fill="#5C6360">
+              <circle cx="70" cy="90" r="3"/><circle cx="90" cy="105" r="2"/><circle cx="250" cy="85" r="3"/>
+              <circle cx="300" cy="110" r="2"/><circle cx="150" cy="130" r="2"/><circle cx="200" cy="140" r="3"/>
+            </g>
+          </svg>
+          <svg class="after-layer" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="225" fill="#EAF3F1"/>
+            <ellipse cx="200" cy="185" rx="160" ry="14" fill="#DCE9E5"/>
+            <path d="M40 150 C40 118 68 100 96 98 L124 74 C132 66 150 60 168 60 L232 60 C250 60 264 66 274 78 L298 98 C325 100 340 118 340 150 L340 164 L40 164 Z" fill="url(#bodyGrad)"/>
+            <path d="M128 98 L146 76 C152 70 160 68 170 68 L228 68 C238 68 246 70 254 78 L268 98 Z" fill="#E4F3F1" opacity="0.9"/>
+            <circle cx="100" cy="166" r="22" fill="#1D2626"/>
+            <circle cx="100" cy="166" r="9" fill="#CFE7E5"/>
+            <circle cx="300" cy="166" r="22" fill="#1D2626"/>
+            <circle cx="300" cy="166" r="9" fill="#CFE7E5"/>
+            <rect x="55" y="128" width="30" height="8" rx="4" fill="#F5B335"/>
+            <rect x="315" y="128" width="30" height="8" rx="4" fill="#F5B335"/>
+          </svg>
+          <span class="tag-before">DIRTY</span>
+          <span class="tag-after">DETAILED</span>
+          <input type="range" min="0" max="100" value="50" class="reveal-slider" id="revealSlider" aria-label="Drag to compare before and after detailing">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES / PRICING -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="dot"></span>Packages</div>
+        <h2>Full interior &amp; exterior detailing</h2>
+        <p>Every package includes hand-washing and interior vacuuming. Add-ons available for pet hair, engine bays, and paint correction.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>Essential Wash</h3>
+          <div class="price">$65<span> / visit</span></div>
+          <p>A quick refresh for cars that just need the road grime knocked off.</p>
+          <ul>
+            <li>Hand wash &amp; dry</li>
+            <li>Tire shine &amp; wheel clean</li>
+            <li>Interior vacuum</li>
+            <li>Windows, in &amp; out</li>
+          </ul>
+          <a href="#book" class="btn btn-outline">Choose Essential</a>
+        </div>
+        <div class="price-card popular">
+          <span class="badge">MOST BOOKED</span>
+          <h3>Full Detail</h3>
+          <div class="price">$165<span> / visit</span></div>
+          <p>The complete interior + exterior detail. Ryan's specialty.</p>
+          <ul>
+            <li>Everything in Essential Wash</li>
+            <li>Hand wax &amp; paint sealant</li>
+            <li>Carpet &amp; upholstery shampoo</li>
+            <li>Leather clean &amp; condition</li>
+            <li>Dash, vents &amp; console detail</li>
+            <li>Odor treatment</li>
+          </ul>
+          <a href="#book" class="btn btn-gold">Choose Full Detail</a>
+        </div>
+        <div class="price-card">
+          <h3>Deep Clean Refresh</h3>
+          <div class="price">$225<span> / visit</span></div>
+          <p>For neglected interiors, pet hair, and stains that need extra time.</p>
+          <ul>
+            <li>Everything in Full Detail</li>
+            <li>Pet hair removal</li>
+            <li>Stain &amp; odor extraction</li>
+            <li>Engine bay wipe-down</li>
+            <li>Headlight restoration</li>
+          </ul>
+          <a href="#book" class="btn btn-outline">Choose Deep Clean</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY MOBILE -->
+  <section class="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><span class="dot"></span>Why mobile detailing</div>
+        <h2>No waiting rooms. No drop-off.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="ic">🕒</div>
+          <div><h3>Fits your schedule</h3><p>Ryan works around you &mdash; while you're at work, at home, or asleep.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="ic">💧</div>
+          <div><h3>Own water &amp; power</h3><p>The van carries everything needed, so your driveway stays untouched.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="ic">🌿</div>
+          <div><h3>Low-water process</h3><p>Careful, controlled washing that uses a fraction of a garden hose's water.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="ic">🤝</div>
+          <div><h3>Same detailer, every time</h3><p>Ryan does the work himself, so quality never depends on who shows up.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" style="background:rgba(255,255,255,0.12);color:#fff;"><span class="dot"></span>Customer reviews</div>
+        <h2>What people notice first</h2>
+        <p>Real feedback from recent Full Detail bookings.</p>
+      </div>
+      <div class="t-grid">
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">The carpets looked brand new and he still had time to get the dog hair out of the trunk.</p>
+          <div class="who">Marissa T.</div>
+          <div class="car">2021 Honda CR-V</div>
+        </div>
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">Booked online, got a text 20 minutes before arrival, done in under three hours. Easiest part of my week.</p>
+          <div class="who">Dan K.</div>
+          <div class="car">2019 F-150</div>
+        </div>
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">I've used two other mobile detailers here &mdash; Ryan is the only one who gets the door jambs.</p>
+          <div class="who">Priya S.</div>
+          <div class="car">2023 Mazda CX-5</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA -->
+  <section class="area" id="area">
+    <div class="wrap">
+      <div class="area-inner">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>Service area</div>
+          <h2 style="font-size:28px;color:var(--teal-deep);margin-top:10px;">Serving the Alabama Gulf Coast</h2>
+          <p style="margin-top:10px;">Based in Gulf Shores and booking daily across the surrounding coastal communities.</p>
+          <div class="area-pills">
+            <span>Gulf Shores</span>
+            <span>Orange Beach</span>
+            <span>Foley</span>
+            <span>Fairhope</span>
+            <span>Loxley</span>
+          </div>
+        </div>
+        <a href="#book" class="btn btn-gold">Check availability</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="book" id="book">
+    <div class="wrap book-grid">
+      <div class="book-info">
+        <div class="eyebrow"><span class="dot"></span>Get in touch</div>
+        <h2>Ready for a spotless car?</h2>
+        <p>Send over a few details and Ryan will text back to confirm a time, usually within the hour.</p>
+
+        <div class="contact-line">
+          <div class="ic">📞</div>
+          <div><strong>(251) 555-0142</strong><span>Call or text</span></div>
+        </div>
+        <div class="contact-line">
+          <div class="ic">✉️</div>
+          <div><strong>ryan@ryansmobiledetailing.com</strong><span>Usually replies same day</span></div>
+        </div>
+        <div class="contact-line">
+          <div class="ic">🕐</div>
+          <div><strong>Mon–Sat, 8am–6pm</strong><span>Sundays by request</span></div>
+        </div>
+      </div>
+
+      <form id="bookingForm">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="(251) 555-0142" required>
+          </div>
+          <div class="field">
+            <label for="zip">Zip code</label>
+            <input type="text" id="zip" name="zip" placeholder="36542" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="package">Package</label>
+          <select id="package" name="package">
+            <option>Essential Wash — $65</option>
+            <option selected>Full Detail — $165</option>
+            <option>Deep Clean Refresh — $225</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="notes">Anything Ryan should know?</label>
+          <textarea id="notes" name="notes" placeholder="Vehicle type, preferred day/time, pet hair, stains, etc."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold">Request booking</button>
+        <div class="confirm" id="confirmMsg">Thanks! Ryan will text you shortly to confirm your appointment.</div>
+        <p class="form-note">No payment required to request a booking.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand">🚐 Ryan's <span>Mobile Detailing</span></a>
+        <p>Full interior &amp; exterior car detailing that comes to you, across the Alabama Gulf Coast.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#area">Service area</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="tel:+12515550142">(251) 555-0142</a>
+        <a href="mailto:ryan@ryansmobiledetailing.com">ryan@ryansmobiledetailing.com</a>
+        <a href="#book">Book online</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ryan's Mobile Detailing. All rights reserved.</span>
+      <span>Gulf Shores, AL</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const burger = document.getElementById('burgerBtn');
+  const menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.textContent = open ? '✕' : '☰';
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+    burger.textContent = '☰';
+  }));
+
+  // Before/after reveal slider
+  const slider = document.getElementById('revealSlider');
+  const afterLayer = document.querySelector('.after-layer');
+  slider.addEventListener('input', (e) => {
+    const v = e.target.value;
+    afterLayer.style.clipPath = `inset(0 0 0 ${v}%)`;
+  });
+
+  // Booking form (front-end only demo)
+  const form = document.getElementById('bookingForm');
+  const confirmMsg = document.getElementById('confirmMsg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    confirmMsg.classList.add('show');
+    form.reset();
+    document.getElementById('package').value = 'Full Detail — $165';
+  });
+</script>
+
+</body>
+</html>
